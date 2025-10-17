@@ -85,7 +85,7 @@ blog_languages = {
 # -- Bibliography ------------------------------------------------------------
 bibtex_bibfiles = [
     'bibliography.bib',
-    'posts/2023/2023-01-03.bib',
+    # 'posts/2023/2023-01-03.bib',  # Commented out - draft post
 ]
 
 # -- GitHub context ----------------------------------------------------------

@@ -40,9 +40,13 @@
   [View on Github](https://github.com/Unknownkratos/Wasalni)  
 
 * - **[ScreenSurf](projects/ScreenSurf.md)**  
-  - An action arena game built with Unity.  
-  [View on GitHub](https://github.com/Unknownkratos/Vash-Toro)
+  - A movie recommendation web app built with React and Express.js. Features swipe-based interface for personalized movie discovery.  
+  [View on GitHub](https://github.com/Unknownkratos/ScreenSurf)
 ```
+
+## Games
+
+Try out the [Minesweeper](minesweeper) game - a classic puzzle implemented in pure JavaScript!
 
 ## Posts
 

@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Minesweeper" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="minesweeper.html" />
+<meta property="og:site_name" content="UnknownKratos" />
+<meta property="og:description" content="A classic Minesweeper game implementation that runs directly in your browser. Left-click to reveal cells, right-click to flag potential mines. The first click is always safe! How to Play: Left Clic..." />
+<meta name="description" content="A classic Minesweeper game implementation that runs directly in your browser. Left-click to reveal cells, right-click to flag potential mines. The first click is always safe! How to Play: Left Clic..." />
+
+    <title>Minesweeper &#8212; Unknownkratos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=e33e2d3e" />
+    <link rel="stylesheet" type="text/css" href="_static/css/giscus.css?v=132b6096" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=d45e8c67"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'minesweeper';</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />   
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this site..."
+         aria-label="Search this site..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Unknownkratos</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Unknownkratos/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.linkedin.com/in/amine-malek-947276247/" title="LinkedIn" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-linkedin fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">LinkedIn</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Unknownkratos/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.linkedin.com/in/amine-malek-947276247/" title="LinkedIn" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-linkedin fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">LinkedIn</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Minesweeper</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                   <section id="minesweeper">
+<h1>Minesweeper<a class="headerlink" href="#minesweeper" title="Link to this heading">#</a></h1>
+<p>A classic Minesweeper game implementation that runs directly in your browser. Left-click to reveal cells, right-click to flag potential mines. The first click is always safe!</p>
+<div id="minesweeper-container">
+  <style>
+    #minesweeper-container {
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    
+    .ms-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: var(--pst-color-background-secondary, rgba(128, 128, 128, 0.1));
+      border-radius: 0.5rem;
+    }
+    
+    .ms-control-group {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    
+    .ms-select {
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--pst-color-border, rgba(128, 128, 128, 0.3));
+      border-radius: 0.25rem;
+      background: var(--pst-color-background, white);
+      color: var(--pst-color-text-base, currentColor);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    
+    .ms-button {
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--pst-color-border, rgba(128, 128, 128, 0.3));
+      border-radius: 0.25rem;
+      background: var(--pst-color-background, white);
+      color: var(--pst-color-text-base, currentColor);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .ms-button:hover {
+      background: var(--pst-color-background-secondary, rgba(128, 128, 128, 0.1));
+    }
+    
+    .ms-info {
+      font-family: monospace;
+      font-size: 0.875rem;
+      padding: 0.25rem 0.5rem;
+      background: var(--pst-color-background, white);
+      border: 1px solid var(--pst-color-border, rgba(128, 128, 128, 0.2));
+      border-radius: 0.25rem;
+      min-width: 3.5rem;
+      text-align: center;
+    }
+    
+    .ms-board-wrapper {
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    
+    .ms-board {
+      display: inline-grid;
+      gap: 1px;
+      padding: 1rem;
+      background: var(--pst-color-border, rgba(128, 128, 128, 0.2));
+      border-radius: 0.5rem;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    
+    .ms-cell {
+      width: 32px;
+      height: 32px;
+      background: var(--pst-color-background, white);
+      border: 1px solid var(--pst-color-border, rgba(128, 128, 128, 0.3));
+      border-radius: 0.125rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.1s ease;
+      position: relative;
+    }
+    
+    .ms-cell:hover:not(.ms-revealed):not(.ms-game-over) {
+      background: var(--pst-color-background-secondary, rgba(128, 128, 128, 0.05));
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .ms-cell:focus {
+      outline: 2px solid var(--pst-color-link, #0969da);
+      outline-offset: -1px;
+    }
+    
+    .ms-cell.ms-revealed {
+      background: var(--pst-color-background-secondary, rgba(128, 128, 128, 0.05));
+      border-color: transparent;
+      cursor: default;
+    }
+    
+    .ms-cell.ms-mine {
+      background: rgba(255, 0, 0, 0.15);
+    }
+    
+    .ms-cell.ms-flagged::before {
+      content: '🚩';
+      position: absolute;
+      font-size: 18px;
+    }
+    
+    .ms-cell.ms-mine.ms-revealed::before {
+      content: '💣';
+      position: absolute;
+      font-size: 18px;
+    }
+    
+    /* Number colors with good contrast */
+    .ms-cell[data-count="1"] { color: #0969da; }
+    .ms-cell[data-count="2"] { color: #2e7d32; }
+    .ms-cell[data-count="3"] { color: #d32f2f; }
+    .ms-cell[data-count="4"] { color: #7b1fa2; }
+    .ms-cell[data-count="5"] { color: #ff6f00; }
+    .ms-cell[data-count="6"] { color: #00897b; }
+    .ms-cell[data-count="7"] { color: #424242; }
+    .ms-cell[data-count="8"] { color: #880e4f; }
+    
+    .ms-message {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 1rem;
+      background: var(--pst-color-background-secondary, rgba(128, 128, 128, 0.1));
+      border-radius: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .ms-message.ms-win {
+      background: rgba(76, 175, 80, 0.1);
+      color: #2e7d32;
+    }
+    
+    .ms-message.ms-lose {
+      background: rgba(244, 67, 54, 0.1);
+      color: #d32f2f;
+    }
+    
+    @media (max-width: 640px) {
+      .ms-cell {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+      }
+      
+      .ms-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .ms-control-group {
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .ms-cell {
+        width: 24px;
+        height: 24px;
+      }
+      
+      .ms-cell.ms-flagged::before,
+      .ms-cell.ms-mine.ms-revealed::before {
+        font-size: 14px;
+      }
+    }
+  </style>
+  
+  <div class="ms-controls">
+    <div class="ms-control-group">
+      <label for="ms-difficulty">Difficulty:</label>
+      <select id="ms-difficulty" class="ms-select">
+        <option value="beginner">Beginner (9×9, 10 mines)</option>
+        <option value="intermediate">Intermediate (16×16, 40 mines)</option>
+        <option value="expert">Expert (16×30, 99 mines)</option>
+      </select>
+    </div>
+    <div class="ms-control-group">
+      <button id="ms-restart" class="ms-button">New Game</button>
+    </div>
+    <div class="ms-control-group">
+      <span>Mines:</span>
+      <span id="ms-mines" class="ms-info">10</span>
+      <span>Time:</span>
+      <span id="ms-timer" class="ms-info">0</span>
+    </div>
+  </div>
+  
+  <div class="ms-board-wrapper">
+    <div id="ms-board" class="ms-board"></div>
+  </div>
+  
+  <div id="ms-message" class="ms-message" style="display: none;"></div>
+  
+  <script>
+    (function() {
+      'use strict';
+      
+      // Game configuration
+      const configs = {
+        beginner: { rows: 9, cols: 9, mines: 10 },
+        intermediate: { rows: 16, cols: 16, mines: 40 },
+        expert: { rows: 16, cols: 30, mines: 99 }
+      };
+      
+      // Game state
+      let gameState = {
+        board: [],
+        revealed: [],
+        flagged: [],
+        firstClick: true,
+        gameOver: false,
+        gameWon: false,
+        mineCount: 0,
+        flagCount: 0,
+        timer: 0,
+        timerInterval: null,
+        currentConfig: null
+      };
+      
+      // DOM elements
+      const boardEl = document.getElementById('ms-board');
+      const difficultyEl = document.getElementById('ms-difficulty');
+      const restartBtn = document.getElementById('ms-restart');
+      const minesEl = document.getElementById('ms-mines');
+      const timerEl = document.getElementById('ms-timer');
+      const messageEl = document.getElementById('ms-message');
+      
+      /**
+       * Initialize a new game
+       */
+      function initGame(difficulty = 'beginner') {
+        // Clear timer
+        if (gameState.timerInterval) {
+          clearInterval(gameState.timerInterval);
+        }
+        
+        // Reset state
+        gameState = {
+          ...gameState,
+          board: [],
+          revealed: [],
+          flagged: [],
+          firstClick: true,
+          gameOver: false,
+          gameWon: false,
+          timer: 0,
+          timerInterval: null,
+          currentConfig: configs[difficulty]
+        };
+        
+        const { rows, cols, mines } = gameState.currentConfig;
+        gameState.mineCount = mines;
+        gameState.flagCount = 0;
+        
+        // Initialize empty board
+        for (let r = 0; r < rows; r++) {
+          gameState.board[r] = [];
+          gameState.revealed[r] = [];
+          gameState.flagged[r] = [];
+          for (let c = 0; c < cols; c++) {
+            gameState.board[r][c] = 0;
+            gameState.revealed[r][c] = false;
+            gameState.flagged[r][c] = false;
+          }
+        }
+        
+        // Update UI
+        minesEl.textContent = mines;
+        timerEl.textContent = '0';
+        messageEl.style.display = 'none';
+        
+        renderBoard();
+      }
+      
+      /**
+       * Generate mines after first click (avoiding clicked position)
+       */
+      function generateMines(avoidRow, avoidCol) {
+        const { rows, cols, mines } = gameState.currentConfig;
+        let placedMines = 0;
+        
+        // Create safe zone around first click
+        const safeZone = new Set();
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            const r = avoidRow + dr;
+            const c = avoidCol + dc;
+            if (r >= 0 && r < rows && c >= 0 && c < cols) {
+              safeZone.add(`${r},${c}`);
+            }
+          }
+        }
+        
+        while (placedMines < mines) {
+          const r = Math.floor(Math.random() * rows);
+          const c = Math.floor(Math.random() * cols);
+          
+          if (!safeZone.has(`${r},${c}`) && gameState.board[r][c] !== -1) {
+            gameState.board[r][c] = -1; // -1 represents a mine
+            placedMines++;
+            
+            // Update adjacent cell counts
+            for (let dr = -1; dr <= 1; dr++) {
+              for (let dc = -1; dc <= 1; dc++) {
+                const nr = r + dr;
+                const nc = c + dc;
+                if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && gameState.board[nr][nc] !== -1) {
+                  gameState.board[nr][nc]++;
+                }
+              }
+            }
+          }
+        }
+      }
+      
+      /**
+       * Render the game board
+       */
+      function renderBoard() {
+        const { rows, cols } = gameState.currentConfig;
+        
+        boardEl.innerHTML = '';
+        boardEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'ms-cell';
+            cell.tabIndex = 0;
+            cell.dataset.row = r;
+            cell.dataset.col = c;
+            
+            // Prevent context menu
+            cell.addEventListener('contextmenu', (e) => {
+              e.preventDefault();
+              if (!gameState.gameOver) {
+                toggleFlag(r, c);
+              }
+            });
+            
+            // Click handlers
+            cell.addEventListener('click', () => {
+              if (!gameState.gameOver) {
+                handleCellClick(r, c);
+              }
+            });
+            
+            // Keyboard handlers
+            cell.addEventListener('keydown', (e) => {
+              if (gameState.gameOver) return;
+              
+              if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                handleCellClick(r, c);
+              } else if (e.key === 'f' || e.key === 'F') {
+                e.preventDefault();
+                toggleFlag(r, c);
+              }
+            });
+            
+            // Touch support for flagging
+            let touchTimeout;
+            cell.addEventListener('touchstart', (e) => {
+              touchTimeout = setTimeout(() => {
+                e.preventDefault();
+                if (!gameState.gameOver) {
+                  toggleFlag(r, c);
+                }
+              }, 500);
+            });
+            
+            cell.addEventListener('touchend', () => {
+              clearTimeout(touchTimeout);
+            });
+            
+            boardEl.appendChild(cell);
+          }
+        }
+        
+        updateBoard();
+      }
+      
+      /**
+       * Update board display based on game state
+       */
+      function updateBoard() {
+        const { rows, cols } = gameState.currentConfig;
+        
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const cell = boardEl.children[r * cols + c];
+            
+            cell.className = 'ms-cell';
+            cell.textContent = '';
+            delete cell.dataset.count;
+            
+            if (gameState.flagged[r][c]) {
+              cell.classList.add('ms-flagged');
+            } else if (gameState.revealed[r][c]) {
+              cell.classList.add('ms-revealed');
+              
+              if (gameState.board[r][c] === -1) {
+                cell.classList.add('ms-mine');
+              } else if (gameState.board[r][c] > 0) {
+                cell.textContent = gameState.board[r][c];
+                cell.dataset.count = gameState.board[r][c];
+              }
+            }
+            
+            if (gameState.gameOver) {
+              cell.classList.add('ms-game-over');
+            }
+          }
+        }
+        
+        // Update mine counter
+        minesEl.textContent = Math.max(0, gameState.mineCount - gameState.flagCount);
+      }
+      
+      /**
+       * Handle cell click
+       */
+      function handleCellClick(row, col) {
+        if (gameState.flagged[row][col] || gameState.revealed[row][col]) {
+          return;
+        }
+        
+        // First click setup
+        if (gameState.firstClick) {
+          gameState.firstClick = false;
+          generateMines(row, col);
+          startTimer();
+        }
+        
+        revealCell(row, col);
+        
+        if (gameState.board[row][col] === -1) {
+          gameOver(false);
+        } else {
+          checkWin();
+        }
+      }
+      
+      /**
+       * Reveal a cell (with flood fill for empty cells)
+       */
+      function revealCell(row, col) {
+        const { rows, cols } = gameState.currentConfig;
+        
+        if (row < 0 || row >= rows || col < 0 || col >= cols) {
+          return;
+        }
+        
+        if (gameState.revealed[row][col] || gameState.flagged[row][col]) {
+          return;
+        }
+        
+        gameState.revealed[row][col] = true;
+        
+        // Flood fill for empty cells
+        if (gameState.board[row][col] === 0) {
+          for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+              revealCell(row + dr, col + dc);
+            }
+          }
+        }
+        
+        updateBoard();
+      }
+      
+      /**
+       * Toggle flag on a cell
+       */
+      function toggleFlag(row, col) {
+        if (gameState.revealed[row][col]) {
+          return;
+        }
+        
+        gameState.flagged[row][col] = !gameState.flagged[row][col];
+        gameState.flagCount += gameState.flagged[row][col] ? 1 : -1;
+        
+        updateBoard();
+      }
+      
+      /**
+       * Check for win condition
+       */
+      function checkWin() {
+        const { rows, cols } = gameState.currentConfig;
+        let revealedCount = 0;
+        let totalCells = rows * cols;
+        
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if (gameState.revealed[r][c]) {
+              revealedCount++;
+            }
+          }
+        }
+        
+        if (revealedCount === totalCells - gameState.mineCount) {
+          gameOver(true);
+        }
+      }
+      
+      /**
+       * End the game
+       */
+      function gameOver(won) {
+        gameState.gameOver = true;
+        gameState.gameWon = won;
+        
+        // Stop timer
+        if (gameState.timerInterval) {
+          clearInterval(gameState.timerInterval);
+        }
+        
+        // Reveal all mines if lost
+        if (!won) {
+          const { rows, cols } = gameState.currentConfig;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (gameState.board[r][c] === -1) {
+                gameState.revealed[r][c] = true;
+              }
+            }
+          }
+        }
+        
+        // Show message
+        messageEl.textContent = won ? '🎉 You Won! Well done!' : '💥 Game Over! Try again?';
+        messageEl.className = 'ms-message ' + (won ? 'ms-win' : 'ms-lose');
+        messageEl.style.display = 'block';
+        
+        updateBoard();
+      }
+      
+      /**
+       * Start the timer
+       */
+      function startTimer() {
+        gameState.timerInterval = setInterval(() => {
+          gameState.timer++;
+          timerEl.textContent = gameState.timer;
+        }, 1000);
+      }
+      
+      // Event listeners
+      difficultyEl.addEventListener('change', (e) => {
+        initGame(e.target.value);
+      });
+      
+      restartBtn.addEventListener('click', () => {
+        initGame(difficultyEl.value);
+      });
+      
+      // Keyboard shortcut for restart
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'r' || e.key === 'R') {
+          initGame(difficultyEl.value);
+        }
+      });
+      
+      // Initialize the game
+      initGame('beginner');
+    })();
+  </script>
+</div><section id="how-to-play">
+<h2>How to Play<a class="headerlink" href="#how-to-play" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Left Click</strong>: Reveal a cell</p></li>
+<li><p><strong>Right Click</strong>: Place/remove a flag</p></li>
+<li><p><strong>Touch &amp; Hold</strong>: Flag on mobile devices</p></li>
+<li><p><strong>Keyboard</strong>: Use arrow keys to navigate, Space/Enter to reveal, F to flag, R to restart</p></li>
+</ul>
+</section>
+<section id="game-rules">
+<h2>Game Rules<a class="headerlink" href="#game-rules" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>The goal is to reveal all cells that don’t contain mines</p></li>
+<li><p>Numbers indicate how many mines are adjacent to that cell</p></li>
+<li><p>Use flags to mark suspected mine locations</p></li>
+<li><p>Your first click is always safe - no mine will be placed there</p></li>
+<li><p>The game ends when you reveal a mine (lose) or all safe cells (win)</p></li>
+</ol>
+</section>
+<section id="difficulty-levels">
+<h2>Difficulty Levels<a class="headerlink" href="#difficulty-levels" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Beginner</strong>: 9×9 grid with 10 mines</p></li>
+<li><p><strong>Intermediate</strong>: 16×16 grid with 40 mines</p></li>
+<li><p><strong>Expert</strong>: 16×30 grid with 99 mines</p></li>
+</ul>
+<hr class="docutils" />
+<p><em>This game is built with vanilla JavaScript and runs entirely in your browser. No external dependencies required.</em></p>
+</section>
+</section>
+
+<div class="section ablog__blog_comments">
+   
+</div>
+
+                </article>
+              
+
+<!-- giscus -->
+<script>
+var script = document.createElement('script');
+script.setAttribute("src", "https://giscus.app/client.js");
+script.setAttribute("data-repo", "Unknownkratos/Unknownkratos.github.io");
+script.setAttribute("data-repo-id", "R_kgDOKD5GDQ");
+script.setAttribute("data-category", "Q&A");
+script.setAttribute("data-category-id", "DIC_kwDOKD5GDc4CbGWM");
+script.setAttribute("data-mapping", "pathname");
+script.setAttribute("data-strict", "0");
+script.setAttribute("data-reactions-enabled", "1");
+script.setAttribute("data-emit-metadata", "1");
+script.setAttribute("data-input-position", "top");
+script.setAttribute("data-theme", document.documentElement.dataset.theme == "dark" ? "dark_protanopia" : "light");
+script.setAttribute("data-lang", "en");
+script.setAttribute("data-loading", "lazy");
+script.setAttribute("crossorigin", "anonymous");
+script.async, "true";
+var main = document.getElementsByClassName("bd-article-container")[0];
+main.appendChild(script);
+</script>
+
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023-2025, Amine Malek.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
